@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>彩友圈 · 社区资料站</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%233f7357'/%3E%3Ctext x='16' y='23' font-size='18' font-family='Arial' font-weight='900' fill='white' text-anchor='middle'%3E%E5%9C%88%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#f4f6f2;--card:#fff;--ink:#243029;--muted:#748078;--line:#e0e6df;--green:#3f7357;--green2:#5c9476;--red:#bf3a3d;--soft:#eaf2ea;--soft2:#f3f8f3}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+.app{max-width:480px;margin:0 auto;padding-bottom:76px;overflow-x:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:9}
+.brand{display:flex;align-items:center;gap:8px}
+.logo{width:35px;height:35px;border-radius:50%;background:linear-gradient(140deg,var(--green2),var(--green));color:#fff;display:grid;place-items:center;font:900 15px/1 Arial}
+.brand b{display:block;font:900 17px/1.1 sans-serif}
+.brand span{display:block;margin-top:3px;font:800 9px/1 Arial;color:var(--muted)}
+.right{display:flex;align-items:center;gap:5px}
+.chip{font:800 9px/1 Arial;color:var(--green);border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 9px}
+.ava{width:32px;height:32px;border-radius:50%;background:var(--soft);color:var(--green);display:grid;place-items:center;font:800 10px/1 Arial}
+main{padding:9px 13px 0}
+.topics{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;margin-bottom:4px}
+.topics::-webkit-scrollbar{display:none}
+.topic{flex:none;background:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 11px;font:800 10px/1 sans-serif;color:var(--muted);min-height:33px;display:flex;align-items:center}
+.topic.on{background:var(--green);border-color:var(--green);color:#fff}
+.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:11px;margin-bottom:9px}
+.chd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:1px solid #eef2ed;padding-bottom:7px}
+.chd b{font:900 13px/1.2 sans-serif}
+.chd span{font:800 9px/1.2 Arial;color:var(--muted)}
+.balls{display:flex;justify-content:space-between;align-items:flex-start;gap:3px;margin-top:9px}
+.bw{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+.b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font:900 13px/1 Arial;background:#ccc;flex:none}
+.b.red{background:linear-gradient(145deg,#cc4a4c,#bf3a3d)}
+.b.blue{background:linear-gradient(145deg,#43709c,#31597f)}
+.b.green{background:linear-gradient(145deg,#4e8d68,#3f7357)}
+.b.sp{box-shadow:0 0 0 3px #dff0e4,0 3px 8px rgba(63,115,87,.25)}
+.z{font:800 9px/1 sans-serif;color:var(--muted);white-space:nowrap}
+.plus{font:900 12px/1 Arial;color:var(--green);margin-top:11px;flex:none}
+.stats{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.st{font:800 9px/1 Arial;color:var(--muted);background:var(--soft2);border:1px solid #e4eee6;border-radius:6px;padding:5px 7px}
+.st b{color:var(--green)}
+.next{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.next small{font:800 8px/1.3 Arial;color:var(--muted);letter-spacing:.06em}
+.next b{display:block;font:900 11px/1.3 sans-serif;margin-top:3px}
+.next .t{font:900 21px/1 "Courier New",monospace;color:var(--green);white-space:nowrap}
+.next .t.dim{color:var(--muted)}
+.sec{display:flex;justify-content:space-between;align-items:flex-end;margin:14px 3px 8px}
+.sec h2{margin:0;font:900 15px/1.2 sans-serif}
+.sec span{font:800 8px/1 Arial;color:var(--muted)}
+.feed{display:flex;flex-direction:column;gap:8px}
+.post{background:#fff;border:1px solid var(--line);border-radius:15px;padding:11px}
+.phead{display:flex;align-items:center;gap:8px}
+.ptar{width:32px;height:32px;border-radius:50%;background:var(--soft);color:var(--green);display:grid;place-items:center;font:800 11px/1 Arial;flex:none}
+.pname{flex:1;min-width:0}
+.pname b{display:block;font:800 11px/1.2 sans-serif}
+.pname span{display:block;margin-top:2px;font:800 8px/1 Arial;color:var(--muted)}
+.badge{font:900 8px/1 Arial;color:var(--green);background:var(--soft);border:1px solid #d7e8dc;border-radius:99px;padding:5px 8px;flex:none}
+.post p{margin:8px 0 8px;font:700 11px/1.6 sans-serif;color:var(--ink);word-break:break-word}
+.post p b{color:var(--red)}
+.inline{display:flex;gap:3px;margin:0 0 8px;flex-wrap:wrap}
+.ib{width:25px;height:25px;border-radius:50%;display:grid;place-items:center;color:#fff;font:900 9px/1 Arial}
+.ib.red{background:#c8443c}.ib.blue{background:#3878a5}.ib.green{background:#478a5f}
+.ib.sp{box-shadow:0 0 0 2px #e3f0e6}
+.meta{display:flex;gap:11px;border-top:1px solid #eff3ef;padding-top:7px;font:800 8px/1 Arial;color:var(--muted);flex-wrap:wrap}
+.meta span:first-child{color:var(--green)}
+.hist{display:flex;flex-direction:column}
+.hrow{display:flex;align-items:center;gap:6px;padding:7px 0;border-bottom:1px dashed #eef2ed;min-width:0}
+.hrow:last-child{border-bottom:0}
+.hissue{font:900 10px/1 Arial;color:var(--green);width:34px;flex:none}
+.hnums{display:flex;gap:3px;overflow:hidden;flex:1;min-width:0}
+.hn{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#fff;font:900 9px/1 Arial;flex:none}
+.hn.red{background:#c8443c}.hn.blue{background:#3878a5}.hn.green{background:#478a5f}
+.hn.sp{box-shadow:0 0 0 2px #dff0e4}
+.hmeta{font:800 9px/1 Arial;color:var(--muted);flex:none;text-align:right;min-width:52px}
+.hmeta b{color:var(--ink)}
+.rank{display:flex;flex-direction:column}
+.rrow{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed #eef2ed;min-width:0}
+.rrow:last-child{border-bottom:0}
+.rno{width:20px;height:20px;border-radius:6px;background:var(--soft);color:var(--green);display:grid;place-items:center;font:900 10px/1 Arial;flex:none}
+.rno.top{background:var(--green);color:#fff}
+.rtitle{flex:1;min-width:0;font:800 11px/1.35 sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rmeta{font:800 8px/1 Arial;color:var(--muted);flex:none}
+.daily{background:linear-gradient(135deg,#eaf4ec,#f7fbf7);border:1px solid #d6e7da}
+.daily h3{margin:2px 0 6px;font:900 15px/1.35 sans-serif}
+.daily p{margin:0 0 8px;font:700 10px/1.6 sans-serif;color:#4c5f52}
+.tags{display:flex;gap:5px;flex-wrap:wrap}
+.tag{font:800 9px/1 sans-serif;color:var(--green);background:#fff;border:1px solid #d7e8dc;border-radius:99px;padding:6px 9px}
+.composer{display:flex;gap:7px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px;margin:2px 0 9px}
+.composer span{flex:1;background:#f6f8f5;border-radius:99px;padding:9px;font:800 9px/1 sans-serif;color:var(--muted)}
+.composer button{border:0;background:var(--green);color:#fff;border-radius:99px;padding:9px 11px;font:900 9px/1 Arial}
+.tip{font:700 8px/1.6 sans-serif;color:var(--muted);margin:4px 0 0}
+.foot{margin:10px 3px 6px;padding:12px 0;border-top:1px solid var(--line);text-align:center;font:700 8px/1.7 sans-serif;color:var(--muted)}
+.foot b{display:block;font:900 10px/1.6 Arial;color:var(--green);letter-spacing:.04em}
+.bottom{position:fixed;z-index:20;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,480px);height:64px;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom)}
+.bottom a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--muted);font:800 9px/1 sans-serif}
+.bottom svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.bottom a.on{color:var(--green)}
+.shot .bottom{display:none}
+</style></head><body>
+<div class="app">
+<header class="top"><a class="brand" href="#"><i class="logo">圈</i><span><b>彩友圈</b><span>circle.demo · 社区资料</span></span></a><div class="right"><span class="chip" id="topIssue">加载中</span><span class="ava">我</span></div></header>
+<main>
+<div class="topics" id="topics"></div>
+<section class="card" id="drawCard"><div class="chd"><b id="dIssue">正在读取开奖数据…</b><span id="dMeta">—</span></div><div class="balls" id="dBalls"></div><div class="stats" id="dStats"></div></section>
+<section class="card next"><div><small>NEXT DRAW</small><b id="nextIssue">下一期开奖倒计时</b></div><div class="t" id="nextTime">--:--:--</div></section>
+<div class="sec"><h2>历史开奖</h2><span>近 8 期</span></div>
+<section class="card"><div class="hist" id="histList"></div></section>
+<div class="sec"><h2>官方速报</h2><span>随开奖更新</span></div>
+<section class="feed" id="panelNews"></section>
+<div class="sec"><h2>热帖排行</h2><span>示例内容</span></div>
+<section class="card"><div class="rank" id="panelRank"></div></section>
+<div class="sec"><h2>每日话题</h2><span>每天一换</span></div>
+<section class="card daily" id="panelDaily"></section>
+<div class="sec"><h2>用户讨论</h2><span>占位·只读</span></div>
+<div class="composer"><span>说说你今晚看什么号码…</span><button type="button">发布</button></div>
+<section class="feed" id="panelTalk"></section>
+<footer class="foot"><b>circle.demo</b>开奖资料站 · 每日 21:30–21:34 更新<br>示例内容 · 不构成任何投注建议 · 谨慎参考</footer>
+</main>
+<nav class="bottom">
+<a class="on" href="#"><svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20H4v-9.5z"/><path d="M9.5 20v-5h5v5"/></svg>首页</a>
+<a href="#drawCard"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>开奖</a>
+<a href="#panelTalk"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5z"/></svg>社区</a>
+<a href="#histList"><svg viewBox="0 0 24 24"><path d="M5 5h14v14H5z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>资料</a>
+<a href="#"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-4 3.5-6 7-6s7 2 7 6"/></svg>我的</a>
+</nav>
+</div>
+<script>
+var SRC=["https://789012.com/data/","https://raw.githubusercontent.com/BYD666-WQ/xingchen-caixun/gh-pages/data/","https://cdn.jsdelivr.net/gh/BYD666-WQ/xingchen-caixun@gh-pages/data/"];
+var ZODIAC={};var COLOR={};var WUXING={};
+var ZODIAC_ORDER=["马","蛇","龙","兔","虎","牛","鼠","猪","狗","鸡","猴","羊"];
+var STATE={games:{},cur:"xg"};
+function pad(n){n=String(n);return n.length<2?"0"+n:n}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]})}
+function zodiacOfNum(n){var v=parseInt(n,10);if(!v)return "";return ZODIAC_ORDER[(v-1)%12]||""}
+function initTables(){for(var i=1;i<=49;i++){var k=pad(i);ZODIAC[k]=zodiacOfNum(i)}
+var C={red:[1,2,7,8,12,13,18,19,23,24,29,30,34,35,40,45,46],blue:[3,4,9,10,14,15,20,25,26,31,36,37,41,42,47,48],green:[5,6,11,16,17,21,22,27,28,32,33,38,39,43,44,49]};
+for(var key in C){C[key].forEach(function(v){COLOR[pad(v)]=key==="red"?"红":key==="blue"?"蓝":"绿"})}
+var W={金:[1,2,9,10,23,24,31,32,39,40],木:[5,6,13,14,21,22,35,36,43,44],水:[11,12,17,18,25,26,33,34,41,42,49],火:[7,8,15,16,29,30,37,38,45,46],土:[3,4,19,20,27,28,47,48]};
+for(var k2 in W){W[k2].forEach(function(v){WUXING[pad(v)]=k2})}}
+function enrich(nums){return (nums||[]).map(function(n){var c=pad(n.c);return {c:c,z:n.z||ZODIAC[c]||"",color:n.color||COLOR[c]||"",wuxing:n.wuxing||WUXING[c]||""}})}
+function getJSON(name){var i=0;function go(){if(i>=SRC.length)return Promise.resolve(null);var u=SRC[i++]+name+"?t="+Date.now();return fetch(u,{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).catch(function(){return null}).then(function(j){return j||go()})}return go()}
+function colorCls(c){return c==="红"?"red":c==="蓝"?"blue":c==="绿"?"green":""}
+function shortIssue(n){n=String(n||"");return n.length>3?n.slice(-3):n}
+function normNewgang(md){var hist=(md.history||[]).slice().sort(function(a,b){return b.issue-a.issue});var h=hist.map(function(it){return {issue:it.issue,nums:enrich(it.nums),time:it.visibleFrom}});var cur=md.current||{};return {key:"xg",name:"新港",issue:h.length?h[0].issue:"--",nums:h.length?h[0].nums:[],history:h,time:md.dailyTime||"21:34",nextIssue:cur.issue||"",nextFrom:cur.visibleFrom||""}}
+function normGame(g,key,time){var hist=(g.history||[]).slice().sort(function(a,b){return b.issue-a.issue});var h=hist.map(function(it){return {issue:it.shortIssue||it.issue,nums:enrich(it.nums),time:it.date||""}});return {key:key,name:key==="xa"?"新澳":"香港",issue:h.length?h[0].issue:"--",nums:h.length?h[0].nums:[],history:h,time:time,nextIssue:(h.length?(parseInt(h[0].issue,10)+1):""),nextFrom:""}}
+function loadAll(){return Promise.all([getJSON("manual-draw.json"),getJSON("draw.json"),getJSON("site-config.json")]).then(function(r){var md=r[0]||{},draw=r[1]||{},cfg=r[2]||{};var times=(cfg&&cfg.drawTimes)||{};var g={};if(md.history&&md.history.length)g.xg=normNewgang(md);(draw.games||[]).forEach(function(x){if(x.rule==="Macau")g.xa=normGame(x,"xa",(times.newmo&&times.newmo.time)||"21:30");if(x.rule==="HongKong")g.hk=normGame(x,"hk",(times.hk&&times.hk.time)||"21:30")});if(!g.xa)g.xa={key:"xa",name:"新澳",issue:"--",nums:[],history:[],time:"21:30"};if(!g.hk)g.hk={key:"hk",name:"香港",issue:"--",nums:[],history:[],time:"21:30"};STATE.games=g;renderAll()})}
+function renderTopics(){var keys=["xg","xa","hk"];document.getElementById("topics").innerHTML=keys.map(function(k){var g=STATE.games[k];if(!g)return "";return "<div class=\"topic"+(k===STATE.cur?" on":"")+"\" data-k=\""+k+"\">"+esc(g.name)+" · "+esc(shortIssue(g.issue))+" 期</div>"}).join("");var list=document.querySelectorAll(".topic");for(var i=0;i<list.length;i++){list[i].addEventListener("click",function(){STATE.cur=this.getAttribute("data-k");renderAll()})}}
+function curGame(){return STATE.games[STATE.cur]||STATE.games.xg||null}
+function ballsHtml(nums,withZodiac){var main=(nums||[]).slice(0,6);var sp=(nums||[])[6];var h=main.map(function(n){return "<div class=\"bw\"><span class=\"b "+colorCls(n.color)+"\">"+esc(n.c)+"</span>"+(withZodiac?"<span class=\"z\">"+esc(n.z)+"</span>":"")+"</div>"}).join("");if(sp){h+="<span class=\"plus\">+</span><div class=\"bw\"><span class=\"b "+colorCls(sp.color)+" sp\">"+esc(sp.c)+"</span>"+(withZodiac?"<span class=\"z\">"+esc(sp.z)+"</span>":"")+"</div>"}return h}
+function renderDraw(){var g=curGame();if(!g)return;document.getElementById("topIssue").textContent=shortIssue(g.issue)+" 期";document.getElementById("dIssue").textContent=g.name+" 第 "+shortIssue(g.issue)+" 期开奖";document.getElementById("dMeta").textContent="每日 "+g.time+" 更新";var el=document.getElementById("dBalls");if(!g.nums.length){el.innerHTML="<div style=\"font:800 11px/1.7 sans-serif;color:var(--muted)\">开奖数据读取中…</div>";document.getElementById("dStats").innerHTML="";return}el.innerHTML=ballsHtml(g.nums,true);var sp=g.nums[6];if(!sp){document.getElementById("dStats").innerHTML="";return}var v=parseInt(sp.c,10);document.getElementById("dStats").innerHTML=["特码波色 <b>"+esc(sp.color)+"波</b>","单双 <b>"+(v%2?"单":"双")+"</b>","大小 <b>"+(v>=25?"大":"小")+"</b>","尾数 <b>"+esc(String(sp.c).slice(-1))+"</b>","五行 <b>"+esc(sp.wuxing||"")+"</b>"].map(function(s){return "<span class=\"st\">"+s+"</span>"}).join("")}
+function nextDrawTarget(g){if(!g)return null;if(g.nextFrom){var d=new Date(g.nextFrom);if(!isNaN(d)&&d.getTime()>Date.now())return d}var parts=(g.time||"21:30").split(":");var h=parseInt(parts[0],10)||21;var m=parseInt(parts[1],10)||30;var now=new Date();var t=new Date(now.getFullYear(),now.getMonth(),now.getDate(),h,m,0,0);if(t.getTime()<=now.getTime())t=new Date(t.getTime()+86400000);return t}
+function fmtCount(ms){if(ms<0)ms=0;var s=Math.floor(ms/1000);var h=Math.floor(s/3600);s-=h*3600;var m=Math.floor(s/60);s-=m*60;return pad(h)+":"+pad(m)+":"+pad(s)}
+function tick(){var g=curGame();var t=nextDrawTarget(g);var el=document.getElementById("nextTime");if(!t){el.textContent="--:--:--";return}el.textContent=fmtCount(t.getTime()-Date.now());el.className="t"+(t.getTime()-Date.now()<3600000?"":" dim");document.getElementById("nextIssue").textContent=(g.nextIssue?"下一期 "+shortIssue(g.nextIssue)+" 期":"下一期")+" · 每日 "+g.time}
+function renderHist(){var g=curGame();var box=document.getElementById("histList");if(!g||!g.history.length){box.innerHTML="<p class=\"tip\">暂无历史数据</p>";return}box.innerHTML=g.history.slice(0,8).map(function(it){var sp=(it.nums||[])[6];var hn=(it.nums||[]).slice(0,6).map(function(n){return "<span class=\"hn "+colorCls(n.color)+"\">"+esc(n.c)+"</span>"}).join("");if(sp)hn+="<span class=\"hn "+colorCls(sp.color)+" sp\">"+esc(sp.c)+"</span>";return "<div class=\"hrow\"><span class=\"hissue\">"+esc(shortIssue(it.issue))+"</span><div class=\"hnums\">"+hn+"</div><span class=\"hmeta\">"+(sp?"<b>"+esc(sp.z)+"</b> "+esc(sp.color)+"波":"—")+"</span></div>"}).join("")}
+function renderNews(){var g=curGame();var sp=g&&g.nums[6];var issue=shortIssue(g?g.issue:"");var balls=(g&&g.nums.length)?(g.nums.slice(0,6).map(function(n){return n.c}).join(" ")+" + "+(sp?sp.c:"")):"—";var txt=g&&g.nums.length?"第 "+issue+" 期开奖：<b>"+esc(balls)+"</b><br>特码 "+(sp?esc(sp.c)+" "+esc(sp.z)+"，"+esc(sp.color)+"波 "+(parseInt(sp.c,10)%2?"单":"双")+"数":"—")+"。下一期 "+(g.nextIssue?"第 "+esc(shortIssue(g.nextIssue))+" 期":"待定")+"，每日 "+esc(g.time)+" 更新。":"开奖数据读取中…";document.getElementById("panelNews").innerHTML="<section class=\"post\"><div class=\"phead\"><span class=\"ptar\">榜</span><div class=\"pname\"><b>开奖速报</b><span>官方 · 自动同步</span></div><span class=\"badge\">官方</span></div><p>"+txt+"</p><div class=\"inline\">"+ballsHtml(g?g.nums:[],false)+"</div><div class=\"meta\"><span>"+esc(issue)+" 期</span><span>资料站自动更新</span><span>每日 "+esc(g?g.time:"")+"</span></div></section>"}
+function renderRank(){var g=curGame();var sp=g&&g.nums[6];var issue=shortIssue(g?g.issue:"");var z=sp?sp.z:"—";var num=sp?sp.c:"—";var rows=[["今晚 "+num+" 号开出，你猜对了吗","1.2 万 · 326 评"],["近 10 期波色走势整理（附表格）","8,640 · 198 评"],["新手入门前先看这三条","6,120 · 412 评"],["第 "+issue+" 期讨论帖：今晚看哪个生肖","5,380 · 507 评"],["我整理的生肖号码对照表，自取","3,940 · 143 评"]];document.getElementById("panelRank").innerHTML=rows.map(function(r,i){return "<div class=\"rrow\"><span class=\"rno"+(i<3?" top":"")+"\">"+(i+1)+"</span><span class=\"rtitle\">"+esc(r[0])+"</span><span class=\"rmeta\">"+esc(r[1])+"</span></div>"}).join("")}
+function renderDaily(){var topics=["今晚第 X 期，你看好哪个生肖？","你平时看波色还是看单双？","开奖前你会看历史数据吗？","新手最容易踩的坑是什么？","你整理资料的习惯是？","近 10 期里你印象最深的一期","今晚你会守哪个尾数？"];var d=new Date();var idx=(d.getFullYear()*372+d.getMonth()*31+d.getDate())%topics.length;var t=topics[idx].replace("X",shortIssue((curGame()||{}).issue||""));document.getElementById("panelDaily").innerHTML="<h3>今日话题</h3><p>"+esc(t)+"</p><div class=\"tags\"><span class=\"tag\">参与讨论</span><span class=\"tag\">看看大家在说什么</span><span class=\"tag\">资料区</span></div><p class=\"tip\">每天自动更换话题 · 讨论区为占位展示</p>"}
+function renderTalk(){var g=curGame();var issue=shortIssue(g?g.issue:"");var num=g&&g.nums[6]?g.nums[6].c:"—";var z=g&&g.nums[6]?g.nums[6].z:"—";var items=[["阿","阿树","新港 · 10 分钟前","今晚看 "+esc(num)+" 号，"+esc(z)+"，纯属个人记录，大家理性参考。","# 特码讨论 · 128 赞 · 36 评论"],["七","七码","资料整理 · 26 分钟前","把近 10 期的波色整理成表了，放在资料区，自取，第 "+esc(issue)+" 期已更新。","# 波色 · 86 赞 · 12 评论"],["新","新手小林","新手 · 1 小时前","请问生肖号码表怎么看？求个入门帖，谢谢。","# 新手 · 54 赞 · 21 评论"]];document.getElementById("panelTalk").innerHTML=items.map(function(it){return "<section class=\"post\"><div class=\"phead\"><span class=\"ptar\">"+esc(it[0])+"</span><div class=\"pname\"><b>"+esc(it[1])+"</b><span>"+esc(it[2])+"</span></div><span class=\"badge\">关注</span></div><p>"+it[3]+"</p><div class=\"meta\">"+esc(it[4])+"</div></section>"}).join("")}
+function renderAll(){if(!curGame())return;renderTopics();renderDraw();renderHist();renderNews();renderRank();renderDaily();renderTalk();tick()}
+function boot(){if(/[?&]shot=1/.test(location.search)){document.documentElement.className+=" shot"}initTables();loadAll().catch(function(){});setInterval(tick,1000);setInterval(function(){loadAll().catch(function(){})},30000)}
+boot();
+</script></body></html>
