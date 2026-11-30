@@ -1,0 +1,6 @@
+
+function renderPanels(){var g=curGame();if(!g)return;document.getElementById('panels').innerHTML=PANELS.map(function(p){var body='';try{body=p.f(g)}catch(e){body=R('数据不足','—')}return '<section class="blk"><div class="hd"><h3>'+p.t+'</h3><span>'+p.m+'</span></div>'+body+'</section>'}).join('')}
+function renderAll(){if(!curGame())return;renderTabs();renderDraw();renderHist();renderPanels();tick()}
+function boot(){if(/[?&]shot=1/.test(location.search)){document.documentElement.className+=' shot'}initTables();loadAll().catch(function(){});setInterval(tick,1000);setInterval(function(){loadAll().catch(function(){})},30000)}
+boot();
+</script></body></html>
