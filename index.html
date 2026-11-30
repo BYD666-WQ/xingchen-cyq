@@ -126,7 +126,7 @@ nextZ:function(p){var sp=p[0].nums[p[0].nums.length-1];var z=ZOD_ORDER[(ZOD_ORDE
 };
 function ballHTML(n,cls){return '<span class="b '+colorCls(n.color)+'">'+esc(n.c)+'</span>'}
 function ballsLine(nums){var reg=nums.slice(0,nums.length-1),sp=nums[nums.length-1];return '<span class="balls-inline">'+reg.map(function(n){return ballHTML(n)}).join("")+'<i class="pse">+</i>'+ballHTML(sp)+'</span>'}
-function rowHTML(it,label,rec,issued){var sp=spOf(it);var pick=rec;var open=sp?(esc(sp.z)+esc(sp.c)):"？00";var hit=sp?rec.judge(sp):null;var mark=hit===null?'<b class="pend">待开</b>':(hit?'<b class="hit">准</b>':'<b class="miss">错</b>');return '<div class="brow"><span class="ri">'+esc(shortIssue(issued||it.issue))+'期:</span><span class="rt">'+esc(label)+'【'+esc(pick.txt)+'】</span><span class="ro">开:'+open+'</span>'+mark+'</div>'}
+function rowHTML(it,label,rec,issued){var sp=spOf(it);var pick=rec;var open=sp?(esc(sp.z)+esc(sp.c)):"？00";var hit=sp?rec.judge(sp):null;var mark=hit===null?'<b class="pend">待开</b>':(hit?'<b class="hit">准</b>':'<b class="miss">错</b>');return '<div class="brow"><span class="ri">'+esc(shortIssue(issued||it.issue))+'期:</span><span class="rt">'+esc(label)+'【'+esc(pick.txt)+'】</span><span class="ro">开:'+open+' '+mark+'</span></div>'}
 var STATE={games:{},cur:"xg"};
 function normXG(md){var h=(md.history||[]).slice().sort(function(a,b){return b.issue-a.issue});return {key:"xg",name:"新港",issue:h.length?h[0].issue:"--",nums:h.length?enrich(h[0].nums):[],history:h.map(function(it){return {issue:it.issue,nums:enrich(it.nums)}}),time:md.dailyTime||"21:34",nextIssue:(md.current||{}).issue||"",nextFrom:(md.current||{}).visibleFrom||""}}
 function normGame(g,key,time){var h=(g.history||[]).slice().sort(function(a,b){return b.issue-a.issue});return {key:key,name:key==="xa"?"新澳":"香港",issue:h.length?(h[0].shortIssue||h[0].issue):"--",nums:h.length?enrich(h[0].nums):[],history:h.map(function(it){return {issue:it.shortIssue||it.issue,nums:enrich(it.nums)}}),time:time,nextIssue:h.length?(parseInt(h[0].shortIssue||h[0].issue,10)+1):"",nextFrom:""}}
@@ -137,7 +137,7 @@ var hotEl=document.getElementById("hot"),allEl=document.getElementById("blocks")
 var hotHtml="",allHtml="",zbRows="";
 BLOCKS.forEach(function(def){var rows="",hitN=0,missN=0,n=Math.min(def.rows||14,h.length-1);
 for(var i=0;i<n;i++){var cur=h[i],prior=h.slice(i+1);if(!prior.length)break;var rec=RULES[def.rule](prior,cur.issue);var cs=spOf(cur);var ok=cs?rec.judge(cs):null;if(ok===true)hitN++;else if(ok===false)missN++;rows+=rowHTML(cur,def.name,rec,cur.issue)}
-if(g.nextIssue){var rec0=RULES[def.rule](h,g.nextIssue);rows='<div class="brow pending"><span class="ri">'+esc(shortIssue(g.nextIssue))+'期:</span><span class="rt">'+esc(def.name)+'【'+esc(rec0.txt)+'】</span><span class="ro">开:？00</span><b class="pend">待开</b></div>'+rows}
+if(g.nextIssue){var rec0=RULES[def.rule](h,g.nextIssue);rows='<div class="brow pending"><span class="ri">'+esc(shortIssue(g.nextIssue))+'期:</span><span class="rt">'+esc(def.name)+'【'+esc(rec0.txt)+'】</span><span class="ro">开:？00 <b class="pend">待开</b></span></div>'+rows}
 var bh='<section class="blk" id="b-'+def.id+'"><h2>'+esc(def.name)+'<em>'+(def.tag||"")+'</em></h2>'+rows+'</section>';
 if(def.hot)hotHtml+=bh;else allHtml+=bh;
 zbRows+='<div><span>'+esc(def.name)+'</span><em>准'+hitN+' / 错'+missN+'</em></div>'});
