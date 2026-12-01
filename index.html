@@ -144,6 +144,9 @@ kill4:function(p){var ks=cold(allNums(p,10),function(x){return x.z},4);return {t
 kill5:function(p){var ks=cold(allNums(p,10),function(x){return x.z},5);return {txt:"杀 "+ks.join(""),judge:function(c){return ks.indexOf(c.z)<0}}},
 kill6:function(p){var ks=cold(allNums(p,10),function(x){return x.z},6);return {txt:"杀 "+ks.join(""),judge:function(c){return ks.indexOf(c.z)<0}}},
 sumParity:function(p){var m={};spArr(p,8).forEach(function(x){var s=dsum(x.c),k=(s%2?"合单":"合双");m[k]=(m[k]||0)+1});var k=Object.keys(m).sort(function(a,b){return m[b]-m[a]})[0]||"合单";return {txt:k,judge:function(c){return (dsum(c.c)%2?"合单":"合双")===k}}},
+killTail:function(p){var tl=String(spOf(p[0]).c).slice(-1);return {txt:"杀尾"+tl,judge:function(c){return String(c.c).slice(-1)!==tl}}},
+heads2:function(p){var hs=top(allNums(p,5),function(x){return String(parseInt(x.c,10)).slice(0,-1)||"0"},2);return {txt:"两头 "+hs.join(" ")+"头",judge:function(c){var h=String(parseInt(c.c,10)).slice(0,-1)||"0";return hs.indexOf(h)>=0}}},
+period2:function(p){var last2=(p[0].nums||[]).concat(p[1].nums||[]).map(function(n){return n.z});var cold3=ZOD_ALL.filter(function(z){return last2.indexOf(z)<0}).slice(0,3);return {txt:"二期避 "+cold3.join(""),judge:function(c){return cold3.indexOf(c.z)<0}}},
 sevenZ:function(p){var zs=top(allNums(p,5),function(x){return x.z},7);return {txt:"七肖 "+zs.join(""),judge:function(c){return zs.indexOf(c.z)>=0}}},
 eightZ:function(p){var zs=top(allNums(p,5),function(x){return x.z},8);return {txt:"八肖 "+zs.join(""),judge:function(c){return zs.indexOf(c.z)>=0}}},
 headsPick:function(p){var hs=top(spArr(p,6),function(x){return String(Math.floor(parseInt(x.c,10)/10))},3);return {txt:"三头 "+hs.join(" ")+"头",judge:function(c){return hs.indexOf(String(Math.floor(parseInt(c.c,10)/10)))>=0}}}
